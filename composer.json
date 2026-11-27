@@ -32,6 +32,10 @@
     {
       "type": "composer",
       "url": "https://connect.advancedcustomfields.com"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/Ganesh-Applications/tourinsoft_sync.git"
     }
   ],
   "require": {
@@ -45,7 +49,8 @@
     "roots/wp-config": "^1.0",
     "vlucas/phpdotenv": "^5.0",
     "wp-theme/twentytwentyfive": "^1.0",
-    "wpengine/advanced-custom-fields-pro": "*"
+    "wpengine/advanced-custom-fields-pro": "*",
+    "ganesh-applications/tourinsoft-sync": "~1.0"
   },
   "require-dev": {
     "laravel/pint": "^1.0",
