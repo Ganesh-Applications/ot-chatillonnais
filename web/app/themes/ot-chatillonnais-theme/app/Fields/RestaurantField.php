@@ -36,6 +36,10 @@ class RestaurantField extends Field
                 'tourinsoft_path' => 'RUBRIQUESITE',
             ])
 
+            ->addTrueFalse('isFavorite', [
+                'label' => 'Favoris',
+                'ui' => true,
+            ])
 
             ->addTaxonomy('equipments', [
                 'label' => 'Équipements',

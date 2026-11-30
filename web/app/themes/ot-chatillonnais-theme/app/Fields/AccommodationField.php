@@ -36,6 +36,11 @@ class AccommodationField extends Field
                 'tourinsoft_path' => 'RUBRIQUESITE',
             ])
 
+            ->addTrueFalse('isFavorite', [
+                'label' => 'Favoris',
+                'ui' => true,
+            ])
+
             ->addTaxonomy('accommodation_type', [
                 'label' => "Type d'hébergement",
                 'taxonomy' => 'accommodation_type',

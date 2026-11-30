@@ -130,3 +130,23 @@ function registerCustomPostTypes()
         register_taxonomy($name, $params['post_types'], array_merge($taxonomyDefaults, $params['args']));
     }
 }
+
+add_action('pre_get_posts', 'includeCustomPostTypesInCategoryArchives');
+
+/**
+ * Inclut tous les post types rattachés à la taxonomie "category"
+ * (articles + CPT) dans les pages d'archive de catégorie
+ */
+function includeCustomPostTypesInCategoryArchives(WP_Query $query)
+{
+    if (is_admin() || ! $query->is_main_query() || ! $query->is_category()) {
+        return;
+    }
+
+    $postTypes = array_values(array_filter(
+        get_post_types(['public' => true]),
+        fn ($postType) => is_object_in_taxonomy($postType, 'category')
+    ));
+
+    $query->set('post_type', $postTypes);
+}
