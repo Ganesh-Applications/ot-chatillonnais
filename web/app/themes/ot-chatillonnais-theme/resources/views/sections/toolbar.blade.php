@@ -1,6 +1,6 @@
 @if ($items)
     <nav aria-label="tools"
-         class="fixed right-0 top-1/2 -translate-y-1/2 shadow-md p-1.5 pr-0 bg-bg-section rounded-2xl rounded-r-none border-utility-bar-border"
+         class="fixed right-0 top-1/2 -translate-y-1/2 shadow-md p-1.5 pr-0 bg-bg-section rounded-2xl rounded-r-none border-utility-bar-border z-99"
     >
             <div class="px-2 py-5 border border-r-0 rounded-xl rounded-r-none flex flex-col items-center gap-4">
                 @foreach ($items as $item)

@@ -1,0 +1,4 @@
+@theme {
+  /* Hauteur du bandeau principal du header (fixe) : sert aussi de décalage pour le contenu */
+  --spacing-header: 110px;
+}

@@ -18,7 +18,7 @@
 
   @include('sections.toolbar')
 
-  <main id="main" class="main bg-bg-page">
+  <main id="main" class="main pt-header bg-bg-page">
     @yield('content')
 
     @include('sections.footer-banner')

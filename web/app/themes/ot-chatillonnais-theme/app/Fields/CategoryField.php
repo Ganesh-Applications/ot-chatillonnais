@@ -30,6 +30,10 @@ class CategoryField extends Field
                 'label' => 'Icon',
                 'instructions' => 'Code svg d\'une icône utilisant currentColor',
             ])
+            ->addImage('banner', [
+                'label' => 'Image de bandeau',
+                'return_format' => 'integer',
+            ])
         ;
 
         return $fields->build();

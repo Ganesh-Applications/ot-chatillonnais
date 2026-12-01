@@ -1,6 +1,6 @@
-<header data-header>
+<header data-header class="fixed z-100 w-full">
   {{-- Bandeau principal --}}
-  <div class="flex flex-row justify-between items-center h-[110px] px-14 py-4 bg-bg-page">
+  <div class="flex flex-row justify-between items-center h-header px-14 py-4 bg-bg-page">
     <a href="{{ home_url('/') }}">
       <img src="{{ Vite::asset('resources/images/logos/otc.svg') }}" alt="{{ $siteName }}" class="mt-12 h-28 w-auto">
     </a>
