@@ -1,0 +1,108 @@
+/*
+ * Styles du markup FacetWP (le CSS du plugin est désactivé, voir app/facetwp.php)
+ * D'après les maquettes Figma du bandeau (1159:5593) et de la pop-up « Filtres » (821:12294)
+ */
+
+.facetwp-facet.is-loading {
+  @apply pointer-events-none opacity-60;
+}
+
+.facetwp-hidden {
+  @apply hidden!;
+}
+
+/* Recherche : même aspect que le composant x-field (components/field.blade.php), à garder aligné */
+.facetwp-input-wrap {
+  @apply flex w-full items-center justify-between overflow-clip rounded-3xl bg-field-subtle-bg pl-6;
+}
+
+.facetwp-search {
+  @apply order-1 min-w-0 flex-1 bg-transparent text-base/[18px] font-bold text-text outline-none placeholder:text-field-subtle-text;
+}
+
+.facetwp-icon {
+  @apply order-2 size-10 shrink-0 cursor-pointer rounded-full bg-field-subtle-icon-bg bg-center bg-no-repeat;
+  background-image: url("../images/icons/search.svg");
+}
+
+.facetwp-icon.f-loading {
+  @apply opacity-60;
+}
+
+/* Cases à cocher */
+.facetwp-type-checkboxes {
+  @apply flex flex-col gap-2;
+}
+
+.facetwp-overflow:not(.facetwp-hidden) {
+  @apply flex flex-col gap-2;
+}
+
+.facetwp-checkbox {
+  @apply flex cursor-pointer items-center gap-2 text-base text-text;
+}
+
+.facetwp-checkbox::before {
+  @apply mr-1 size-4 shrink-0 border border-(--primitives-color-common-brown-900) content-[''];
+}
+
+.facetwp-checkbox.checked::before {
+  @apply border-button-primary-bg bg-button-primary-bg shadow-[inset_0_0_0_3px_var(--color-bg-pop-up)];
+}
+
+.facetwp-checkbox.disabled {
+  @apply cursor-default opacity-40;
+}
+
+.facetwp-counter {
+  @apply flex h-4 min-w-4 items-center justify-center rounded-full bg-(--primitives-color-common-brown-900) px-1 text-[10px] text-(--primitives-color-common-brown-300);
+}
+
+.facetwp-toggle {
+  @apply cursor-pointer text-sm font-semibold text-text-link underline;
+}
+
+.facetwp-depth {
+  @apply hidden;
+}
+
+/* Séparateur entre deux facettes visibles de la pop-up */
+.filters-dialog__body > section:not(.hidden) ~ section:has(.facetwp-facet:not(:empty)) {
+  @apply border-t border-(--primitives-color-common-brown-700) pt-6;
+}
+
+/* Filtres actifs */
+.facetwp-selections ul {
+  @apply m-0 flex flex-wrap gap-2 p-0;
+}
+
+.facetwp-selections li {
+  @apply list-none;
+}
+
+.facetwp-selection-value {
+  @apply cursor-pointer rounded-full border border-chip-blue-border bg-chip-blue-bg px-3 py-1 text-sm font-medium text-chip-blue-text after:ml-2 after:content-['×'];
+}
+
+.facetwp-selection-label {
+  @apply sr-only;
+}
+
+/* « Afficher plus » : même aspect que x-button size="md" (pastille chevron à droite) */
+.facetwp-load-more {
+  @apply inline-flex cursor-pointer items-center gap-3.5 overflow-clip rounded-3xl bg-button-subtle-bg pl-6 text-sm/[18px] font-bold whitespace-nowrap text-button-subtle-text uppercase;
+}
+
+.facetwp-load-more::after {
+  @apply size-10 shrink-0 rounded-full bg-button-subtle-icon-bg bg-center bg-no-repeat content-[''];
+  background-image: url("../images/icons/chevron-down.svg");
+}
+
+/* Chargement */
+.facetwp-template {
+  @apply transition-opacity;
+}
+
+.is-loading .facetwp-template {
+  @apply opacity-50;
+}

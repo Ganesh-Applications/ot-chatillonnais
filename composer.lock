@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b0443e390ec1e777fa69d34a86f93e35",
+    "content-hash": "6798b16b424f5520933a1487566abcd3",
     "packages": [
         {
             "name": "brick/math",
@@ -588,6 +588,24 @@
             ],
             "time": "2026-11-22T16:52:20+00:00",
             "published-time": "2026-11-22T22:05:57+00:00"
+        },
+        {
+            "name": "facetwp/facetwp",
+            "version": "4.5",
+            "dist": {
+                "type": "zip",
+                "url": "packages/facetwp-4.5.zip"
+            },
+            "type": "wordpress-plugin"
+        },
+        {
+            "name": "facetwp/facetwp-relevanssi",
+            "version": "0.8.2",
+            "dist": {
+                "type": "zip",
+                "url": "packages/facetwp-relevanssi-0.8.2.zip"
+            },
+            "type": "wordpress-plugin"
         },
         {
             "name": "fruitcake/php-cors",
@@ -7439,6 +7457,38 @@
             ],
             "time": "2026-04-26T05:33:54+00:00",
             "published-time": "2026-04-26T05:43:38+00:00"
+        },
+        {
+            "name": "wp-plugin/relevanssi",
+            "version": "4.28.10",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/relevanssi/",
+                "reference": "tags/4.28.10"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/relevanssi.4.28.10.zip"
+            },
+            "require": {
+                "composer/installers": "~1.0|~2.0"
+            },
+            "type": "wordpress-plugin",
+            "notification-url": "https://wp-packages.org/downloads",
+            "authors": [
+                {
+                    "name": "Christoph Vielgrader"
+                }
+            ],
+            "description": "Relevanssi replaces the default search with a partial-match search that sorts results by relevance. It also indexes comments and shortcode content.",
+            "homepage": "https://www.relevanssi.com/",
+            "support": {
+                "changelog": "https://wordpress.org/plugins/relevanssi/#developers",
+                "issues": "https://wordpress.org/support/plugin/relevanssi",
+                "source": "https://plugins.svn.wordpress.org/relevanssi"
+            },
+            "time": "2026-11-24T03:21:13+00:00",
+            "published-time": "2026-11-24T03:21:13+00:00"
         },
         {
             "name": "wp-theme/twentytwentyfive",

@@ -28,6 +28,9 @@ class Toolbar extends Composer
             //-- Récupére l'image depuis le champs acf
             $imageId = get_field('icon', $item->id);
             $item->icon = $imageId;
+
+            //-- Lien personnalisé « #search » : ouvre la pop-up de recherche au lieu de naviguer
+            $item->isSearch = str_ends_with($item->url, '#search');
         }
 
         return [

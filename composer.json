@@ -36,11 +36,38 @@
     {
       "type": "vcs",
       "url": "https://github.com/Ganesh-Applications/tourinsoft_sync.git"
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "facetwp/facetwp",
+        "version": "4.5",
+        "type": "wordpress-plugin",
+        "dist": {
+          "type": "zip",
+          "url": "packages/facetwp-4.5.zip"
+        }
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "facetwp/facetwp-relevanssi",
+        "version": "0.8.2",
+        "type": "wordpress-plugin",
+        "dist": {
+          "type": "zip",
+          "url": "packages/facetwp-relevanssi-0.8.2.zip"
+        }
+      }
     }
   ],
   "require": {
     "php": ">=8.3",
     "composer/installers": "^2.0",
+    "facetwp/facetwp": "4.5",
+    "facetwp/facetwp-relevanssi": "0.8.2",
+    "ganesh-applications/tourinsoft-sync": "~1.0",
     "oscarotero/env": "^2.0",
     "roots/acorn": "^6.3",
     "roots/bedrock-autoloader": "^1.0",
@@ -48,9 +75,9 @@
     "roots/wordpress": "7.1.5",
     "roots/wp-config": "^1.0",
     "vlucas/phpdotenv": "^5.0",
+    "wp-plugin/relevanssi": "^4.28",
     "wp-theme/twentytwentyfive": "^1.0",
-    "wpengine/advanced-custom-fields-pro": "*",
-    "ganesh-applications/tourinsoft-sync": "~1.0"
+    "wpengine/advanced-custom-fields-pro": "*"
   },
   "require-dev": {
     "laravel/pint": "^1.0",

@@ -5,8 +5,12 @@
             <div class="px-2 py-5 border border-r-0 rounded-xl rounded-r-none flex flex-col items-center gap-4">
                 @foreach ($items as $item)
                     <a href="{{ $item->url }}"
-                        class="flex flex-col items-center gap-1 text-xs text-utility-bar-text">
-                        {!! wp_get_attachment_image($item->icon, 'thumbnail', true, ['class' => 'size-7']) !!}
+                        @if ($item->isSearch) data-search-open aria-haspopup="dialog" @endif
+                        class="flex flex-col items-center gap-1 text-xs text-utility-bar-text"
+                    >
+                        @if ($item->icon)
+                            {!! wp_get_attachment_image($item->icon, 'thumbnail', true, ['class' => 'size-7']) !!}
+                        @endif
                         {{ $item->label }}
                     </a>
                     @unless ($loop->last)

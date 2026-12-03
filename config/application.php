@@ -159,6 +159,11 @@ Config::define('CONCATENATE_SCRIPTS', false);
 // Google Maps API key
 Config::define('GOOGLE_MAPS_API_KEY', env('GOOGLE_MAPS_API_KEY'));
 
+// Facet WP License key
+if (env('FACETWP_LICENSE_KEY')) {
+    Config::define('FACETWP_LICENSE_KEY', env('FACETWP_LICENSE_KEY'));
+}
+
 /**
  * Debugging Settings
  */

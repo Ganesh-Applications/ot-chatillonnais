@@ -18,6 +18,8 @@
 
   @include('sections.toolbar')
 
+  @include('partials.search-dialog')
+
   <main id="main" class="main pt-header bg-bg-page">
     @yield('content')
 
