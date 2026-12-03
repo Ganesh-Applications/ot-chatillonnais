@@ -20,8 +20,15 @@ class PostListing extends Composer
 
     public function with(): array
     {
+        $view = \App\listingView();
+
+        // Lien vers l'autre vue, en gardant les filtres de l'URL (mis à jour en JS après un filtrage AJAX)
+        $viewToggleUrl = $view === 'map'
+            ? remove_query_arg('view')
+            : add_query_arg('view', 'map');
+
         if (! function_exists('FWP')) {
-            return ['facets' => null];
+            return ['facets' => null, 'view' => $view, 'viewToggleUrl' => $viewToggleUrl];
         }
 
         // Facettes de la pop-up : celles déclarées dans app/facetwp.php, pas celles créées dans l'admin
@@ -37,6 +44,8 @@ class PostListing extends Composer
                 'name' => $facet['name'],
                 'label' => $facet['label'],
             ], array_values($facets)),
+            'view' => $view,
+            'viewToggleUrl' => $viewToggleUrl,
         ];
     }
 }

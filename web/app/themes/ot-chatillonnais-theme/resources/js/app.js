@@ -5,3 +5,8 @@ import { initSearchDialog } from '@scripts/search-dialog';
 initHeader();
 initFilters();
 initSearchDialog();
+
+// Leaflet n'est chargé que sur les pages avec une carte (vue carte des listes)
+if (document.querySelector('[data-listing-map]')) {
+  import('@scripts/listing-map').then(({ initListingMap }) => initListingMap());
+}

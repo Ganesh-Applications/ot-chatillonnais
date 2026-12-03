@@ -52,7 +52,7 @@ Application::configure()
 |
 */
 
-collect(['setup', 'filters', 'post-types', 'relevanssi', 'facetwp'])
+collect(['setup', 'filters', 'post-types', 'relevanssi', 'facetwp', 'listing-map'])
     ->each(function ($file) {
         if (! locate_template($file = "app/{$file}.php", true, true)) {
             wp_die(

@@ -6,10 +6,12 @@ use Illuminate\View\Component;
 use WP_Post;
 
 /**
- * Carte de contenu utilisée dans les listes
+ * Carte de contenu utilisée dans les listes.
+ * Deux mises en page : grid (vignette, vue grille) et line (en ligne, vue carte)
  */
 class PostCard extends Component
 {
+    public int $postId;
     public string $title;
     public string $url;
     public ?int $imageId;
@@ -18,8 +20,9 @@ class PostCard extends Component
     public string $excerpt;
     public bool $isFavorite;
 
-    public function __construct(WP_Post $post)
+    public function __construct(WP_Post $post, public string $layout = 'grid')
     {
+        $this->postId = $post->ID;
         $this->title = get_field('name', $post->ID) ?: '';
         $this->url = get_permalink($post);
         $this->type = get_post_type_object($post->post_type)->labels->singular_name;
@@ -33,6 +36,6 @@ class PostCard extends Component
 
     public function render()
     {
-        return view('components.post-card');
+        return view($this->layout === 'line' ? 'components.post-card-line' : 'components.post-card');
     }
 }

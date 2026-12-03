@@ -32,4 +32,22 @@ export function initFilters()
     .on('keydown', (event) => {
       if (event.key === 'Escape') $('details[data-dropdown][open]').prop('open', false);
     });
+
+  //-- Vue grille / vue carte : l'URL de la page change à chaque filtrage (AJAX),
+  //   on part donc de l'URL courante pour garder les filtres
+  $('[data-view-toggle]').on('click', function (event)
+  {
+    event.preventDefault();
+
+    const url = new URL(window.location.href);
+    const target = new URL(this.href, window.location.href);
+
+    if (target.searchParams.get('view') === 'map') {
+      url.searchParams.set('view', 'map');
+    } else {
+      url.searchParams.delete('view');
+    }
+
+    window.location.href = url.toString();
+  });
 }

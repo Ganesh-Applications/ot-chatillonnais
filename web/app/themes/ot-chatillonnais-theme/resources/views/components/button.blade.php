@@ -21,6 +21,7 @@
 
   [$colorClasses, $iconBg, $defaultIcon] = match ($color) {
     'primary' => ['bg-button-primary-bg text-button-primary-text', 'bg-button-primary-icon-bg', 'arrow-up-right-primary'],
+    'red' => ['bg-button-red-bg text-button-red-text', 'bg-button-red-icon-bg', 'arrow-up-right'],
     default => ['bg-button-subtle-bg text-button-subtle-text', 'bg-button-subtle-icon-bg', 'arrow-up-right'],
   };
 
@@ -41,6 +42,6 @@
   {{ $slot }}
 
   <span class="flex shrink-0 items-center justify-center rounded-full {{ $iconSizeClasses }} {{ $iconBg }}">
-    <img src="{{ Vite::asset("resources/images/icons/{$iconFile}.svg") }}" width="{{ $iconSize }}" height="{{ $iconSize }}" alt="">
+    <img src="{{ Vite::asset("resources/images/icons/{$iconFile}.svg") }}" width="{{ $iconSize }}" height="{{ $iconSize }}" alt="" class="object-contain">
   </span>
 </{{ $tag }}>
