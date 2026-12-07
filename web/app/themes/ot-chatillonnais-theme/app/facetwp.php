@@ -161,12 +161,27 @@ add_action('pre_get_posts', function (\WP_Query $query) {
 });
 
 /**
+ * Pendant une synchronisation Tourinsoft, FacetWP n'indexe pas chaque post enregistré :
+ * tout est réindexé en une fois à la fin de l'import (voir after_tourinsoft_sync)
+ */
+add_action('before_tourinsoft_sync', function () {
+    add_filter('facetwp_indexer_is_enabled', '__return_false');
+});
+
+/**
  * Réindexe tout à la fin d'une synchronisation Tourinsoft : Relevanssi (recherche) puis FacetWP
  */
 add_action('after_tourinsoft_sync', function () {
+    remove_filter('facetwp_indexer_is_enabled', '__return_false');
+
     if (function_exists('App\relevanssiReindex')) {
         relevanssiReindex();
     }
+
+    // FacetWP garde en mémoire, pour toute la requête, la liste des termes de chaque taxonomie.
+    // Si elle a été remplie avant que l'import crée de nouveaux termes, elle est périmée :
+    // on la vide pour que la réindexation voie les termes créés par l'import.
+    FWP()->helper->term_cache = [];
 
     FWP()->indexer->index();
 });

@@ -681,16 +681,16 @@
         },
         {
             "name": "ganesh-applications/tourinsoft-sync",
-            "version": "1.1",
+            "version": "1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Ganesh-Applications/tourinsoft_sync.git",
-                "reference": "cd2ec5b2e5f83bfa60317089f0b747ed9c2b56c8"
+                "reference": "c12e9b9cbc3215d579a89090d78b05b67c4f2bcc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Ganesh-Applications/tourinsoft_sync/zipball/cd2ec5b2e5f83bfa60317089f0b747ed9c2b56c8",
-                "reference": "cd2ec5b2e5f83bfa60317089f0b747ed9c2b56c8",
+                "url": "https://api.github.com/repos/Ganesh-Applications/tourinsoft_sync/zipball/c12e9b9cbc3215d579a89090d78b05b67c4f2bcc",
+                "reference": "c12e9b9cbc3215d579a89090d78b05b67c4f2bcc",
                 "shasum": ""
             },
             "require": {
@@ -700,10 +700,10 @@
             "type": "wordpress-plugin",
             "description": "Synchronisation Tourinsoft",
             "support": {
-                "source": "https://github.com/Ganesh-Applications/tourinsoft_sync/tree/1.1",
+                "source": "https://github.com/Ganesh-Applications/tourinsoft_sync/tree/1.3",
                 "issues": "https://github.com/Ganesh-Applications/tourinsoft_sync/issues"
             },
-            "time": "2026-11-27T14:10:43+00:00"
+            "time": "2026-12-07T11:04:19+00:00"
         },
         {
             "name": "graham-campbell/result-type",
