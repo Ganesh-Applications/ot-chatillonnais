@@ -20,23 +20,56 @@ function registerCustomPostTypes()
         'public' => true,
         'hierarchical' => false,
         'show_in_rest' => true,
+        'meta_box_cb' => false, //-> pas de metabox native dans l'éditeur classique
+        'show_in_menu' => false, // -> pas afficher dans le menu de chaque post type lié
     ];
 
     $postTypes = [
         'accommodation' => [
-            'label' => 'Hébergements',
+            'labels' => [
+                'name' => 'Hébergements',
+                'singular_name' => 'Hébergement',
+            ],
             'menu_icon' => 'dashicons-building',
-            'rewrite' => ['slug' => 'accommodation'],
             'taxonomies' => ['category'],
             'tourinsoft_flux' => 'https://api-v3.tourinsoft.com/api/syndications/decibelles-data.tourinsoft.com/847a060a-c359-489a-ad89-921bd3ac1ec8?format=json',
         ],
         'restaurant' => [
-            'label' => 'Restaurants',
+            'labels' => [
+                'name' => 'Restaurants',
+                'singular_name' => 'Restaurant',
+            ],
             'menu_icon' => 'dashicons-food',
-            'rewrite' => ['slug' => 'restaurant'],
             'taxonomies' => ['category'],
             'tourinsoft_flux' => 'https://api-v3.tourinsoft.com/api/syndications/decibelles-data.tourinsoft.com/65754bc1-d51d-4e0c-88c9-2169315797c1?format=json'
-        ]
+        ],
+        'event' => [
+            'labels' => [
+                'name' => 'Événements',
+                'singular_name' => 'Événement',
+            ],
+            'menu_icon' => 'dashicons-calendar-alt',
+            'taxonomies' => ['category'],
+            'tourinsoft_flux' => 'https://api-v3.tourinsoft.com/api/syndications/decibelles-data.tourinsoft.com/3a44bda9-346b-4f96-9cee-fd3515fbc876?format=json'
+        ],
+        'activity' => [
+            'labels' => [
+                'name' => 'Activités',
+                'singular_name' => 'Activité',
+            ],
+            'menu_icon' => 'dashicons-buddicons-activity',
+            'taxonomies' => ['category'],
+            'tourinsoft_flux' => 'https://api-v3.tourinsoft.com/api/syndications/decibelles-data.tourinsoft.com/3bbd48c3-4c09-42f4-b8b3-516cac5801d1?format=json'
+        ],
+        'site' => [
+            'labels' => [
+                'name' => 'Sites à visiter',
+                'singular_name' => 'Site à visiter',
+            ],
+            'menu_icon' => 'dashicons-visibility',
+            'taxonomies' => ['category'],
+            'tourinsoft_flux' => 'https://api-v3.tourinsoft.com/api/syndications/decibelles-data.tourinsoft.com/fd0f1209-e055-4a95-86a4-5b496388e2da?format=json'
+        ],
     ];
 
     foreach ($postTypes as $name => $args)
@@ -49,13 +82,13 @@ function registerCustomPostTypes()
             'args' => [
                 'label' => 'Langues parlées',
             ],
-            'post_types' => ['accommodation'],
+            'post_types' => ['accommodation', 'event', 'activity', 'site'],
         ],
         'equipment' => [
             'args' => [
                 'label' => 'Équipements',
             ],
-            'post_types' => ['accommodation', 'restaurant'],
+            'post_types' => ['accommodation', 'restaurant', 'event', 'activity', 'site'],
         ],
         'label' => [
             'args' => [
@@ -73,7 +106,7 @@ function registerCustomPostTypes()
             'args' => [
                 'label' => 'Modes de paiement',
             ],
-            'post_types' => ['accommodation'],
+            'post_types' => ['accommodation', 'restaurant', 'event', 'activity', 'site'],
         ],
         'accommodation_type' => [
             'args' => [
@@ -117,11 +150,11 @@ function registerCustomPostTypes()
             ],
             'post_types' => ['restaurant'],
         ],
-        'logis_rating' => [
+        'child_age' => [
             'args' => [
-                'label' => 'Classements Logis',
+                'label' => "Tranches d'âge des enfants",
             ],
-            'post_types' => ['restaurant'],
+            'post_types' => ['event'],
         ],
     ];
 

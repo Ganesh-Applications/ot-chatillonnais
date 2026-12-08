@@ -169,6 +169,25 @@ class AccommodationField extends Field
                 'load_terms' => 1,
                 'tourinsoft_path' => 'MODEPAIEMENTs',
             ])
+
+
+            ->addRepeater('prices', [
+                'label' => 'Tarifs',
+                'tourinsoft_path' => 'TARIFSs',
+            ])
+                ->addText('name', [
+                    'label' => 'Intitulé',
+                    'tourinsoft_path' => 'Intituletarifs.ThesLibelle',
+                ])
+                ->addText('min_value', [
+                    'label' => 'Montant minimum',
+                    'tourinsoft_path' => 'MinimumEuro',
+                ])
+                ->addText('max_value', [
+                    'label' => 'Montant maximum',
+                    'tourinsoft_path' => 'MaximumEuro',
+                ])
+            ->endRepeater()
         ;
 
         return $fields->build();

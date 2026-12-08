@@ -50,6 +50,58 @@ class RestaurantField extends Field
                 'tourinsoft_path' => 'EQUIPEMENTSs',
             ])
 
+            ->addGroup('address', [
+                'label' => 'Adresse',
+            ])
+                ->addText('street', [
+                    'label' => 'Adresse',
+                    'tourinsoft_path' => 'ADRESSE1',
+                ])
+                ->addText('postal_code', [
+                    'label' => 'Code postal',
+                    'tourinsoft_path' => 'CODEPOSTAL',
+                ])
+                ->addText('city', [
+                    'label' => 'Commune',
+                    'tourinsoft_path' => 'COMMUNE',
+                ])
+                ->addText('latitude', [
+                    'label' => 'Latitude',
+                    'tourinsoft_path' => 'GmapLatitude',
+                ])
+                ->addText('longitude', [
+                    'label' => 'Longitude',
+                    'tourinsoft_path' => 'GmapLongitude',
+                ])
+            ->endGroup()
+
+            ->addTaxonomy('payment_methods', [
+                'label' => 'Modes de paiement',
+                'taxonomy' => 'payment_method',
+                'field_type' => 'checkbox',
+                'save_terms' => 1,
+                'load_terms' => 1,
+                'tourinsoft_path' => 'MODEPAIEMENTs',
+            ])
+
+            ->addRepeater('prices', [
+                'label' => 'Tarifs',
+                'tourinsoft_path' => 'TARIFSs',
+            ])
+                ->addText('name', [
+                    'label' => 'Intitulé',
+                    'tourinsoft_path' => 'Intituletarifs.ThesLibelle',
+                ])
+                ->addText('min_value', [
+                    'label' => 'Montant minimum',
+                    'tourinsoft_path' => 'MinimumEuro',
+                ])
+                ->addText('max_value', [
+                    'label' => 'Montant maximum',
+                    'tourinsoft_path' => 'MaximumEuro',
+                ])
+            ->endRepeater()
+
             ->addTaxonomy('labels', [
                 'label' => 'Labels',
                 'taxonomy' => 'label',
@@ -58,7 +110,6 @@ class RestaurantField extends Field
                 'load_terms' => 1,
                 'tourinsoft_path' => 'LABELSs',
             ])
-
             ->addTaxonomy('restaurant_type', [
                 'label' => 'Type de restauration',
                 'taxonomy' => 'restaurant_type',
@@ -84,7 +135,6 @@ class RestaurantField extends Field
                 'load_terms' => 1,
                 'tourinsoft_path' => 'TYPERESTAURATIONs.0.Specialitesculinaires',
             ])
-
             ->addTaxonomy('restaurant_rating', [
                 'label' => 'Classement',
                 'taxonomy' => 'restaurant_rating',
@@ -102,36 +152,9 @@ class RestaurantField extends Field
                 'load_terms' => 1,
                 'tourinsoft_path' => 'CLASSEMENTGUIDESs',
             ])
-            ->addTaxonomy('logis_ratings', [
-                'label' => 'Classement Logis',
-                'taxonomy' => 'logis_rating',
-                'field_type' => 'checkbox',
-                'save_terms' => 1,
-                'load_terms' => 1,
-                'tourinsoft_path' => 'CLASSEMENTLOGISs',
-            ])
-
             ->addNumber('covers', [
                 'label' => 'Nombre de couverts',
                 'tourinsoft_path' => 'NBRECOUVERTS',
-            ])
-            ->addNumber('indoor_covers', [
-                'label' => 'Nombre de couverts hors terrasse',
-                'tourinsoft_path' => 'NBRECOUVERTSHORSTERRASSE',
-            ])
-            ->addNumber('rooms', [
-                'label' => 'Nombre de salles',
-                'tourinsoft_path' => 'NBRESALLES',
-            ])
-
-            ->addTrueFalse('has_events', [
-                'label' => 'Animations',
-                'ui' => 1,
-                'tourinsoft_path' => 'ANIMATIONS',
-            ])
-            ->addTextarea('events_description', [
-                'label' => 'Description des animations',
-                'tourinsoft_path' => 'ANIMATIONSDESCRIPTIF',
             ])
         ;
 
