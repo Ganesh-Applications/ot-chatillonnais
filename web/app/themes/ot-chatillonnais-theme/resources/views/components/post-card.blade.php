@@ -1,6 +1,6 @@
 <a href="{{ $url }}" {{ $attributes->class('relative block pt-6 text-text') }}>
 
-  <x-tape class="absolute top-px left-1/2 -translate-x-1/2" />
+  <x-tape :color="$tapeColor" class="absolute top-px left-1/2 -translate-x-1/2" />
 
   <div class="aspect-[9/6] overflow-hidden bg-bg-el-soft">
     @if ($imageId)

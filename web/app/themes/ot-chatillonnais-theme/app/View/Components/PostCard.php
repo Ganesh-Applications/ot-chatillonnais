@@ -19,6 +19,7 @@ class PostCard extends Component
     public ?string $location;
     public string $excerpt;
     public bool $isFavorite;
+    public string $tapeColor = 'white';
 
     public function __construct(WP_Post $post, public string $layout = 'grid')
     {
@@ -29,6 +30,9 @@ class PostCard extends Component
         $this->location = get_field('address', $post->ID)['city'] ?? null;
         $this->excerpt = wp_trim_words(get_field('description', $post->ID) ?: '', 20, ' …');
         $this->isFavorite = get_field('isFavorite', $post->ID) ?: 0;
+
+        if ($post->post_type == 'event')
+            $this->tapeColor = 'black';
 
         $photos = get_post_meta($post->ID, 'photos', true);
         $this->imageId = ! empty($photos[0]) ? (int) $photos[0] : null;
