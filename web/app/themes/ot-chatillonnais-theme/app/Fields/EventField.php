@@ -155,6 +155,49 @@ class EventField extends Field
                 'load_terms' => 1,
                 'tourinsoft_path' => 'LANGUESPARLEESs',
             ])
+
+            ->addRepeater('opening_periods', [
+                'label' => 'Dates',
+                'layout' => 'table',
+                'tourinsoft_path' => 'CALENDRIERs',
+            ])
+                ->addDatePicker('start_date', [
+                    'label' => 'Début',
+                    'display_format' => 'd/m/Y',
+                    'return_format' => 'Y-m-d',
+                    'tourinsoft_path' => 'Datedebut',
+                ])
+                ->addDatePicker('end_date', [
+                    'label' => 'Fin',
+                    'display_format' => 'd/m/Y',
+                    'return_format' => 'Y-m-d',
+                    'tourinsoft_path' => 'Datefin',
+                ])
+                ->addTimePicker('opening_time_1', [
+                    'label' => 'Ouverture 1',
+                    'display_format' => 'H:i',
+                    'return_format' => 'H:i',
+                    'tourinsoft_path' => 'Heureouvert1',
+                ])
+                ->addTimePicker('closing_time_1', [
+                    'label' => 'Fermeture 1',
+                    'display_format' => 'H:i',
+                    'return_format' => 'H:i',
+                    'tourinsoft_path' => 'Heurefermeture1',
+                ])
+                ->addTimePicker('opening_time_2', [
+                    'label' => 'Ouverture 2',
+                    'display_format' => 'H:i',
+                    'return_format' => 'H:i',
+                    'tourinsoft_path' => 'Heureouvert2',
+                ])
+                ->addTimePicker('closing_time_2', [
+                    'label' => 'Fermeture 2',
+                    'display_format' => 'H:i',
+                    'return_format' => 'H:i',
+                    'tourinsoft_path' => 'Heurefermeture2',
+                ])
+            ->endRepeater()
         ;
 
         return $fields->build();
