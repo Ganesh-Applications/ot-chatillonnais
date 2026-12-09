@@ -29,6 +29,12 @@ class PageHeader extends Composer
             $data['description'] = term_description($object);
             $data['image'] = get_field('banner', $object) ?? null;
         }
+        else if ($object instanceof WP_Post)
+        {
+            $data['title'] = $object->post_title;
+            $data['description'] = $object->post_excerpt;
+            $data['image'] = get_post_thumbnail_id($object->ID) ?? null;
+        }
 
         return $data;
     }
