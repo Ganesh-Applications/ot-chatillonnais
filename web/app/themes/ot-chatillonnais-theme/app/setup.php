@@ -66,6 +66,21 @@ add_filter('theme_file_path', function ($path, $file) {
 add_filter('should_load_separate_core_block_assets', '__return_false');
 
 /**
+ * Désactive les blocs natifs de WordPress (core/*) dans l'éditeur :
+ * seuls les blocs du thème et des plugins (ACF…) restent disponibles.
+ *
+ * @link https://developer.wordpress.org/reference/hooks/allowed_block_types_all/
+ */
+add_filter('allowed_block_types_all', function ($allowed) {
+    $blocks = array_keys(\WP_Block_Type_Registry::get_instance()->get_all_registered());
+
+    return array_values(array_filter(
+        $blocks,
+        fn ($name) => ! str_starts_with($name, 'core/')
+    ));
+}, 10, 1);
+
+/**
  * Register the initial theme setup.
  *
  * @return void
