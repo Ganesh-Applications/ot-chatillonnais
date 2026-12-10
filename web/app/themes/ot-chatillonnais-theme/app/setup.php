@@ -139,6 +139,13 @@ add_action('after_setup_theme', function () {
     add_theme_support('post-thumbnails');
 
     /**
+     * Enable excerpts on pages: used as the description in the page header.
+     *
+     * @link https://developer.wordpress.org/reference/functions/add_post_type_support/
+     */
+    add_post_type_support('page', 'excerpt');
+
+    /**
      * Enable responsive embed support.
      *
      * @link https://developer.wordpress.org/block-editor/how-to-guides/themes/theme-support/#responsive-embedded-content
