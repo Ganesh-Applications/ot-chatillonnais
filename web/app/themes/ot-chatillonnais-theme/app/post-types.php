@@ -183,3 +183,151 @@ function includeCustomPostTypesInCategoryArchives(WP_Query $query)
 
     $query->set('post_type', $postTypes);
 }
+
+/*
+|--------------------------------------------------------------------------
+| Désactivation des articles et des commentaires natifs
+|--------------------------------------------------------------------------
+|
+| Le post type « post » ne peut pas être désenregistré (type natif) : on le rend invisible et
+| non interrogeable. La taxonomie « category » reste active pour les CPT ci-dessus : son écran
+| d'admin, normalement rangé sous « Articles », est déplacé dans un menu « Catégories ».
+|
+*/
+
+/*
+|--------------------------------------------------------------------------
+| Articles
+|--------------------------------------------------------------------------
+*/
+
+add_filter('register_post_type_args', function (array $args, string $postType) {
+    if ($postType !== 'post') {
+        return $args;
+    }
+
+    return array_merge($args, [
+        'public' => false,
+        'publicly_queryable' => false,
+        'exclude_from_search' => true,
+        'show_ui' => false,
+        'show_in_menu' => false,
+        'show_in_nav_menus' => false,
+        'show_in_admin_bar' => false,
+        'show_in_rest' => false,
+        'has_archive' => false,
+        'query_var' => false,
+        'rewrite' => false,
+    ]);
+}, 10, 2);
+
+// Menu « Catégories » de premier niveau, à la place du sous-menu « Articles > Catégories »
+add_action('admin_menu', function () {
+    remove_menu_page('edit.php');
+
+    add_menu_page(
+        __('Catégories', 'ot-chatillonnais'),
+        __('Catégories', 'ot-chatillonnais'),
+        'manage_categories',
+        'edit-tags.php?taxonomy=category',
+        '',
+        'dashicons-category',
+        25
+    );
+});
+
+// Garde le menu « Catégories » actif sur l'écran des catégories
+add_filter('parent_file', function (string $parentFile) {
+    global $current_screen;
+
+    if ($current_screen && $current_screen->taxonomy === 'category') {
+        return 'edit-tags.php?taxonomy=category';
+    }
+
+    return $parentFile;
+});
+
+// Bloque l'accès direct aux écrans d'articles
+add_action('load-edit.php', 'redirectFromPostScreens');
+add_action('load-post-new.php', 'redirectFromPostScreens');
+
+function redirectFromPostScreens(): void
+{
+    global $typenow;
+
+    if ($typenow === 'post' || $typenow === '') {
+        wp_safe_redirect(admin_url());
+        exit;
+    }
+}
+
+// « + Créer > Article » dans la barre d'admin
+add_action('admin_bar_menu', function (WP_Admin_Bar $adminBar) {
+    $adminBar->remove_node('new-post');
+}, 999);
+
+// Widget « Brouillon rapide » du tableau de bord
+add_action('wp_dashboard_setup', function () {
+    remove_meta_box('dashboard_quick_press', 'dashboard', 'side');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Commentaires
+|--------------------------------------------------------------------------
+*/
+
+// Retire le support des commentaires et rétroliens de tous les post types (CPT compris)
+add_action('init', function () {
+    foreach (get_post_types() as $postType) {
+        remove_post_type_support($postType, 'comments');
+        remove_post_type_support($postType, 'trackbacks');
+    }
+}, 100);
+
+add_filter('comments_open', '__return_false', 20);
+add_filter('pings_open', '__return_false', 20);
+add_filter('comments_array', '__return_empty_array', 10);
+add_filter('feed_links_show_comments_feed', '__return_false');
+
+// Pas d'en-tête X-Pingback ni de méthodes XML-RPC de pingback
+add_filter('wp_headers', function (array $headers) {
+    unset($headers['X-Pingback']);
+
+    return $headers;
+});
+
+add_filter('xmlrpc_methods', function (array $methods) {
+    unset($methods['pingback.ping'], $methods['pingback.extensions.getPingbacks']);
+
+    return $methods;
+});
+
+// Endpoints REST des commentaires
+add_filter('rest_endpoints', function (array $endpoints) {
+    unset($endpoints['/wp/v2/comments'], $endpoints['/wp/v2/comments/(?P<id>[\d]+)']);
+
+    return $endpoints;
+});
+
+// Menus « Commentaires » et « Réglages > Discussion »
+add_action('admin_menu', function () {
+    remove_menu_page('edit-comments.php');
+    remove_submenu_page('options-general.php', 'options-discussion.php');
+});
+
+add_action('admin_init', function () {
+    global $pagenow;
+
+    if (in_array($pagenow, ['edit-comments.php', 'comment.php', 'options-discussion.php'], true)) {
+        wp_safe_redirect(admin_url());
+        exit;
+    }
+
+    remove_meta_box('dashboard_recent_comments', 'dashboard', 'normal');
+});
+
+// Bulle « Commentaires » de la barre d'admin
+add_action('admin_bar_menu', function (WP_Admin_Bar $adminBar) {
+    $adminBar->remove_node('comments');
+}, 999);

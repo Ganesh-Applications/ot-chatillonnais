@@ -19,7 +19,7 @@ if (! function_exists('relevanssi_search')) {
  */
 const RELEVANSSI_OPTIONS = [
     // Contenus indexés
-    'index_post_types' => ['accommodation', 'restaurant', 'event', 'activity', 'site', 'post', 'page'],
+    'index_post_types' => ['accommodation', 'restaurant', 'event', 'activity', 'site', 'page'],
 
     // Champs ACF indexés (noms de meta). Le groupe « address » est stocké en address_street, address_city…
     'index_fields' => 'name,description,events_description,address_street,address_postal_code,address_city',
