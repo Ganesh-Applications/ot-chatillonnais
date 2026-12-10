@@ -1,0 +1,24 @@
+/* Utilitaires partagés par le site (app.css) et l'éditeur (editor.css) */
+
+/* Texte enrichi des bandeaux (champs wysiwyg ACF) : paragraphes espacés, liens, gras, listes */
+@utility rich-text {
+  & > * + * {
+    @apply mt-6;
+  }
+
+  & a {
+    @apply text-text-link underline;
+  }
+
+  & strong {
+    @apply font-bold;
+  }
+
+  & ul {
+    @apply list-disc pl-6;
+  }
+
+  & ol {
+    @apply list-decimal pl-6;
+  }
+}

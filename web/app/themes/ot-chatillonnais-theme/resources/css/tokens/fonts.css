@@ -23,4 +23,10 @@
 
   --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Rowan", serif;
+
+  /* Tailles de titres du design system (hors échelle Tailwind) : classes text-title-2, text-title-3 */
+  --text-title-2: 3.5rem;
+  --text-title-2--line-height: 1.1;
+  --text-title-3: 2.5rem;
+  --text-title-3--line-height: 1.2;
 }

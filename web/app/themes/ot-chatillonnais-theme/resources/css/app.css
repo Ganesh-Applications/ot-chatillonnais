@@ -5,6 +5,8 @@
 @import "./tokens/fonts.css";
 @import "./tokens/spacing.css";
 
+@import "./utilities.css";
+
 @import "./facetwp.css";
 @import "./listing-map.css";
 

@@ -66,19 +66,31 @@ add_filter('theme_file_path', function ($path, $file) {
 add_filter('should_load_separate_core_block_assets', '__return_false');
 
 /**
- * Désactive les blocs natifs de WordPress (core/*) dans l'éditeur :
- * seuls les blocs du thème et des plugins (ACF…) restent disponibles.
+ * Blocs disponibles dans l'éditeur : uniquement les bandeaux du thème (blocs ACF, app/Blocks).
+ * Les blocs natifs (dont Groupe et Colonnes) sont exclus : aucun bandeau ne peut donc être imbriqué.
  *
  * @link https://developer.wordpress.org/reference/hooks/allowed_block_types_all/
  */
-add_filter('allowed_block_types_all', function ($allowed) {
+add_filter('allowed_block_types_all', function () {
     $blocks = array_keys(\WP_Block_Type_Registry::get_instance()->get_all_registered());
 
     return array_values(array_filter(
         $blocks,
-        fn ($name) => ! str_starts_with($name, 'core/')
+        fn ($name) => str_starts_with($name, 'acf/')
     ));
-}, 10, 1);
+});
+
+/**
+ * Catégorie « Bandeaux » de l'inserteur, placée en premier.
+ *
+ * @link https://developer.wordpress.org/reference/hooks/block_categories_all/
+ */
+add_filter('block_categories_all', function ($categories) {
+    return [
+        ['slug' => 'sections', 'title' => __('Bandeaux', 'ot-chatillonnais'), 'icon' => null],
+        ...$categories,
+    ];
+});
 
 /**
  * Register the initial theme setup.

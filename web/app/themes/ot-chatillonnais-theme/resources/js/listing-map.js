@@ -14,16 +14,28 @@ const TILES_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyrig
 const HIGHLIGHT_DURATION = 2000;
 
 /**
- * Carte des offres de la vue carte des listes (partials/listing-map.blade.php).
- * Les points de tous les résultats filtrés arrivent avec chaque réponse FacetWP (FWP.settings.map_markers).
+ * Cartes des offres de la page (partials/listing-map.blade.php)
+ */
+export function initListingMaps()
+{
+  document.querySelectorAll('[data-listing-map]').forEach(initListingMap);
+}
+
+/**
+ * Carte des offres, liée à une liste de cartes [data-post-id] :
+ * - vue carte des listes : points de tous les résultats filtrés, reçus avec chaque réponse FacetWP (FWP.settings.map_markers),
+ *   liste = .facetwp-template ;
+ * - bandeau « Fiches et carte » : points fixes dans data-markers, liste = le bandeau ([data-listing-scope]).
  * Liens avec la liste : clic sur un pin → défilement jusqu'à sa carte ; survol d'une carte → pin mis en évidence
  */
-export function initListingMap()
+function initListingMap(el)
 {
-  const el = document.querySelector('[data-listing-map]');
-  if (!el) return;
-
   const frame = el.closest('[data-listing-map-frame]');
+
+  // Points fixes (bandeau) ou FacetWP (vue carte des listes)
+  const staticMarkers = el.dataset.markers ? JSON.parse(el.dataset.markers) : null;
+  const scope = staticMarkers ? el.closest('[data-listing-scope]') ?? document : document;
+  const cardSelector = staticMarkers ? '[data-post-id]' : '.facetwp-template [data-post-id]';
 
   const map = L.map(el, { zoomControl: false }).setView(DEFAULT_CENTER, DEFAULT_ZOOM);
 
@@ -93,7 +105,7 @@ export function initListingMap()
   function continueShowInList()
   {
     const marker = pending;
-    const card = document.querySelector(`.facetwp-template [data-post-id="${marker.id}"]`);
+    const card = scope.querySelector(cardSelector.replace('[data-post-id]', `[data-post-id="${marker.id}"]`));
 
     if (card) {
       pending = null;
@@ -107,7 +119,8 @@ export function initListingMap()
       return;
     }
 
-    const loadMore = document.querySelector('.facetwp-load-more');
+    // Bandeau : toutes les cartes sont déjà affichées
+    const loadMore = staticMarkers ? null : document.querySelector('.facetwp-load-more');
 
     // Plus rien à charger : la carte n'apparaîtra pas dans la liste, on affiche une bulle sur la carte
     if (!loadMore || loadMore.classList.contains('facetwp-hidden')) {
@@ -154,29 +167,33 @@ export function initListingMap()
   }
 
   // Délégation : les cartes sont remplacées à chaque filtrage
-  document.addEventListener('mouseover', (event) => {
-    const card = event.target.closest?.('.facetwp-template [data-post-id]');
+  scope.addEventListener('mouseover', (event) => {
+    const card = event.target.closest?.(cardSelector);
     if (card && !card.contains(event.relatedTarget)) highlightPin(Number(card.dataset.postId));
   });
 
-  document.addEventListener('mouseout', (event) => {
-    const card = event.target.closest?.('.facetwp-template [data-post-id]');
+  scope.addEventListener('mouseout', (event) => {
+    const card = event.target.closest?.(cardSelector);
     if (card && !card.contains(event.relatedTarget)) unhighlightPin();
   });
 
   // Le zoom recompose les groupes : l'élément mis en évidence disparaît
   map.on('zoomstart', unhighlightPin);
 
-  //-- Réponses FacetWP
+  //-- Points : fixes (bandeau) ou réponses FacetWP
 
-  document.addEventListener('facetwp-loaded', () => {
-    render(window.FWP?.settings?.map_markers ?? []);
+  if (staticMarkers) {
+    render(staticMarkers);
+  } else {
+    document.addEventListener('facetwp-loaded', () => {
+      render(window.FWP?.settings?.map_markers ?? []);
 
-    if (pending) continueShowInList();
-  });
+      if (pending) continueShowInList();
+    });
 
-  // Script chargé à la demande : FacetWP a pu finir son premier chargement avant
-  if (window.FWP?.loaded) render(window.FWP.settings?.map_markers ?? []);
+    // Script chargé à la demande : FacetWP a pu finir son premier chargement avant
+    if (window.FWP?.loaded) render(window.FWP.settings?.map_markers ?? []);
+  }
 
   //-- Boutons de zoom
   frame.querySelector('[data-map-zoom="in"]')?.addEventListener('click', () => map.zoomIn());

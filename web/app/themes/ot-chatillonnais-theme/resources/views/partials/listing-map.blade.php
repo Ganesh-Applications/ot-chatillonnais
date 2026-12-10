@@ -1,4 +1,5 @@
-{{-- Carte des offres de la vue carte. Points chargés par FacetWP, carte gérée par resources/js/listing-map.js --}}
+{{-- Carte des offres, gérée par resources/js/listing-map.js. Points chargés par FacetWP (vue carte des listes),
+     ou fixes avec $markers (bandeau « Fiches et carte », voir App\listingMapMarkers()) --}}
 <div class="relative order-first lg:sticky lg:top-[calc(var(--spacing-header)+3rem)] lg:order-none">
   <x-tape color="black" class="absolute -top-[34px] left-1/2 z-[1001] -translate-x-1/2 rotate-[-177.75deg]" />
 
@@ -7,6 +8,7 @@
       data-listing-map
       data-pin="{{ Vite::asset('resources/images/icons/map-pin.svg') }}"
       data-pin-dot="{{ Vite::asset('resources/images/icons/map-pin-dot.svg') }}"
+      @isset($markers) data-markers="{{ json_encode($markers) }}" @endisset
       class="size-full"
     ></div>
 

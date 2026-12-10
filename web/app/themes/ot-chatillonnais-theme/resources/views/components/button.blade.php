@@ -22,6 +22,7 @@
   [$colorClasses, $iconBg, $defaultIcon] = match ($color) {
     'primary' => ['bg-button-primary-bg text-button-primary-text', 'bg-button-primary-icon-bg', 'arrow-up-right-primary'],
     'red' => ['bg-button-red-bg text-button-red-text', 'bg-button-red-icon-bg', 'arrow-up-right'],
+    'neutral' => ['bg-button-neutral-bg text-button-neutral-text', 'bg-button-neutral-icon-bg', 'arrow-up-right-neutral'],
     default => ['bg-button-subtle-bg text-button-subtle-text', 'bg-button-subtle-icon-bg', 'arrow-up-right'],
   };
 
