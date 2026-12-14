@@ -1,4 +1,5 @@
 @theme {
-  /* Hauteur du bandeau principal du header (fixe) : sert aussi de décalage pour le contenu */
-  --spacing-header: 110px;
+  /* Hauteur du bandeau du header, en haut de page et au défilement */
+  --spacing-header: calc(var(--spacing) * 28);
+  --spacing-header-scrolled: calc(var(--spacing) * 16);
 }

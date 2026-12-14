@@ -1,9 +1,9 @@
 {{-- Carte des offres, gérée par resources/js/listing-map.js. Points chargés par FacetWP (vue carte des listes),
      ou fixes avec $markers (bandeau « Fiches et carte », voir App\listingMapMarkers()) --}}
-<div class="relative order-first lg:sticky lg:top-[calc(var(--spacing-header)+3rem)] lg:order-none">
+<div class="relative order-first lg:sticky lg:top-[calc(var(--spacing-header-scrolled)+3rem)] lg:order-none">
   <x-tape color="black" class="absolute -top-[34px] left-1/2 z-[1001] -translate-x-1/2 rotate-[-177.75deg]" />
 
-  <div data-listing-map-frame class="relative h-[420px] overflow-hidden bg-bg-el-soft lg:h-[min(931px,calc(100dvh-var(--spacing-header)-6rem))]">
+  <div data-listing-map-frame class="relative h-[420px] overflow-hidden bg-bg-el-soft lg:h-[min(931px,calc(100dvh-var(--spacing-header-scrolled)-6rem))]">
     <div
       data-listing-map
       data-pin="{{ Vite::asset('resources/images/icons/map-pin.svg') }}"

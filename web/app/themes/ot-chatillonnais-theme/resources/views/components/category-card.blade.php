@@ -1,8 +1,6 @@
-{{-- Carte de catégorie (bandeau « Accès rapides ») : photo voilée, pastille avec l'icône de la catégorie et son nom,
-     dans la couleur de la catégorie (App\Fields\CategoryField::colorOf). Elle remplit la hauteur de son parent.
-     Prop « card » : name, url, image (id), icon (code SVG saisi dans la catégorie), color. --}}
+{{-- Carte de catégorie (données de CategoryField::card) --}}
 
-@props(['card'])
+@props(['card', 'size' => 'lg'])
 
 @php
   // Classes écrites en entier pour que Tailwind les détecte. Pas de jeton « badge » vert ni violet :
@@ -13,6 +11,10 @@
     'purple' => ['bg-tag-purple-soft-bg text-tag-purple-soft-text', 'text-text-on-image-soft-purple'],
     default => ['bg-badge-blue-soft-bg text-badge-blue-soft-icon', 'text-text-on-image-soft-blue'],
   };
+
+  [$badgeSize, $labelSize] = $size === 'sm'
+    ? ['size-10 [&_svg]:size-6', 'text-xl']
+    : ['size-12 md:size-16 [&_svg]:size-7.5 md:[&_svg]:size-10', 'text-lg md:text-2xl'];
 @endphp
 
 <a href="{{ $card['url'] }}" {{ $attributes->class(['group relative isolate flex size-full items-center justify-center overflow-hidden bg-text p-4']) }}>
@@ -25,11 +27,11 @@
 
   <span class="flex flex-col items-center gap-3 text-center">
     @if ($card['icon'])
-      <span class="flex size-12 shrink-0 items-center justify-center rounded-full {{ $badgeClasses }} md:size-16 [&_svg]:size-7.5 md:[&_svg]:size-10">
+      <span class="flex shrink-0 items-center justify-center rounded-full {{ $badgeSize }} {{ $badgeClasses }}">
         {!! $card['icon'] !!}
       </span>
     @endif
 
-    <span class="text-lg font-bold md:text-2xl {{ $labelClasses }}">{{ $card['name'] }}</span>
+    <span class="font-bold {{ $labelSize }} {{ $labelClasses }}">{{ $card['name'] }}</span>
   </span>
 </a>

@@ -33,9 +33,10 @@ class HeaderMenuItemField extends Field
             ])
                 ->conditional('is_group', '==', '1')
 
-            //-- Afficher comme une étiquette
+            //-- Afficher comme une carte de catégorie (photo, icône et couleur de la catégorie) ; clé is_sticker conservée
             ->addTrueFalse('is_sticker', [
-                'label' => 'Afficher comme une étiquette',
+                'label' => 'Afficher comme une carte',
+                'instructions' => '(liens vers une catégorie seulement)',
                 'ui' => true
             ])
                 ->conditional('is_group', '!=', '1')

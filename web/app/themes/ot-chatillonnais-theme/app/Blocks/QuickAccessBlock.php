@@ -5,7 +5,6 @@ namespace App\Blocks;
 use App\Blocks\Concerns\HighlightsTitle;
 use App\Fields\CategoryField;
 use Log1x\AcfComposer\Builder;
-use WP_Term;
 
 class QuickAccessBlock extends SectionBlock
 {
@@ -63,23 +62,10 @@ class QuickAccessBlock extends SectionBlock
         $value = fn ($name) => get_field($name) ?? $this->example[$name];
 
         // Cartes : catégories dans l'ordre choisi ; photo, icône et couleur viennent des champs de la catégorie
-        $cards = [];
-
-        foreach ($value('categories') ?: [] as $termId) {
-            $term = get_term((int) $termId, 'category');
-
-            if (! $term instanceof WP_Term) {
-                continue;
-            }
-
-            $cards[] = [
-                'name' => $term->name,
-                'url' => get_term_link($term),
-                'image' => get_field('banner', $term) ?: null,
-                'icon' => get_field('icon', $term) ?: null,
-                'color' => CategoryField::colorOf($term->term_id),
-            ];
-        }
+        $cards = array_values(array_filter(array_map(
+            fn ($termId) => CategoryField::card((int) $termId),
+            $value('categories') ?: []
+        )));
 
         // Encadré : affiché s'il est activé et a un contenu ; uniquement les liens renseignés
         $box = null;

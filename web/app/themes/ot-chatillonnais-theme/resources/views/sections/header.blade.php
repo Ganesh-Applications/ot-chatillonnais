@@ -1,81 +1,75 @@
-<header data-header class="fixed z-100 w-full">
-  {{-- Bandeau principal --}}
-  <div class="flex flex-row justify-between items-center h-header px-14 py-4 bg-bg-page">
-    <a href="{{ home_url('/') }}">
-      <img src="{{ Vite::asset('resources/images/logos/otc.svg') }}" alt="{{ $siteName }}" class="mt-12 h-28 w-auto">
-    </a>
+{{-- Bandeau fixe, réduit au défilement (data-scrolled) --}}
+<header data-header class="group/header fixed inset-x-0 top-[var(--wp-admin--admin-bar--height,0px)] z-100 flex h-header items-center gap-8 bg-bg-page px-8 shadow-lg transition-[height] data-scrolled:h-header-scrolled">
+  <a href="{{ home_url('/') }}" class="shrink-0">
+    <img src="{{ Vite::asset('resources/images/logos/otc.svg') }}" alt="{{ $siteName }}" class="h-20 group-data-scrolled/header:hidden">
+    <img src="{{ Vite::asset('resources/images/logos/otc-leaf.svg') }}" alt="{{ $siteName }}" class="hidden h-12 group-data-scrolled/header:block">
+  </a>
 
-    @if ($primaryNavigation)
-      <nav aria-label="{{ $primaryNavigationName }}" id="primary-navigation">
-        <ul class="flex flex-row gap-12 font-serif font-bold">
-          @foreach ($primaryNavigation as $item)
-
-            @php
-              $isActive = $item->active;
-              $hasSubmenu = ! empty($item->children);
-            @endphp
-
-            <li class="group flex flex-col items-center {{ $isActive ? 'text-text-link' : '' }} hover:text-text-link [&.is-open]:text-text-link"
-                @if ($hasSubmenu) data-submenu-trigger="{{ $item->id }}" @endif>
-
-              <a href="{{ $item->url }}"
-                 @if ($item->active) aria-current="page" @endif
-                 @if ($hasSubmenu) aria-expanded="false" aria-controls="submenu-{{ $item->id }}" @endif
-              >
-                {{ $item->label }}
-              </a>
-
-              <img src="{{ Vite::asset('resources/images/graphics/underline-blue.png') }}" alt=""
-                   class="transition-opacity {{ $isActive ? 'opacity-100' : 'opacity-0' }} group-hover:opacity-100 group-focus-within:opacity-100 group-[.is-open]:opacity-100">
-            </li>
-          @endforeach
-        </ul>
-      </nav>
-    @endif
-  </div>
-
-  {{-- Bandeau secondaire (sous-menu) --}}
   @if ($primaryNavigation)
-    <div class="p-11 pt-0 bg-bg-page" data-submenu-panel hidden>
-      @foreach($primaryNavigation as $item)
+    <div class="relative hidden h-12 min-w-0 flex-1 xl:block">
+      <div data-header-menu class="absolute top-0 right-0 flex max-w-full flex-col items-end rounded-lg [&.is-open]:bg-bg-el-soft [&.is-open]:shadow-lg">
+        <nav aria-label="{{ $primaryNavigationName }}" id="primary-navigation">
+          <ul class="flex items-center gap-4 px-6 py-3 leading-6 font-bold text-text 2xl:gap-8 2xl:px-8">
+            @foreach ($primaryNavigation as $item)
+              <li class="flex items-center gap-4 2xl:gap-8" @if ($item->hasSubmenu) data-submenu-trigger="{{ $item->id }}" @endif>
+                @unless ($loop->first)
+                  <span aria-hidden="true" class="h-4 w-px bg-utility-bar-separator"></span>
+                @endunless
 
-        @if (empty($item->children))
-          @continue
-        @endif
+                <a
+                  href="{{ $item->url }}"
+                  @if ($item->active) aria-current="page" @endif
+                  @if ($item->hasSubmenu) aria-expanded="false" aria-controls="submenu-{{ $item->id }}" @endif
+                  class="whitespace-nowrap transition-colors hover:text-text-link aria-[current=page]:text-text-link aria-expanded:text-text-link"
+                >
+                  {{ $item->label }}
+                </a>
+              </li>
+            @endforeach
+          </ul>
+        </nav>
 
-        <nav aria-label="{{ $item->label }}"
-             id="submenu-{{ $item->id }}"
-             data-submenu="{{ $item->id }}"
-             class="flex flex-row justify-center gap-20"
-             hidden
-        >
+        {{-- Panneau des sous-menus --}}
+        <div data-submenu-panel hidden class="max-w-full px-12 pt-4 pb-10">
+          @foreach ($primaryNavigation as $item)
+            @continue (! $item->hasSubmenu)
 
-        @php $stickerRotation = -1; @endphp
+            <nav aria-label="{{ $item->label }}" id="submenu-{{ $item->id }}" data-submenu="{{ $item->id }}" hidden class="flex flex-wrap items-start gap-x-14 gap-y-8">
+              @if ($item->columns)
+                <div class="flex flex-wrap gap-x-12 gap-y-8 2xl:gap-x-20">
+                  @foreach ($item->columns as $column)
+                    <div class="flex flex-col gap-6">
+                      @if ($column['title'])
+                        <p class="font-bold">{!! $column['title'] !!}</p>
+                      @endif
 
-        @foreach($item->children as $subItem)
-            <ul class="flex flex-col gap-4">
-              {{-- Affiche les éléments de second niveau soit comme des groupes soit comme des liens --}}
-              @if ($subItem->isGroup)
-                @if ($subItem->useLabel)
-                  <p class="font-serif font-bold mb-2">{!! $subItem->label !!}</p>
-                @endif
-              @else
-                <x-menu-link :item="$subItem" :stickerRotation="$stickerRotation"/>
-                @php $stickerRotation*= -1; @endphp
+                      <ul class="flex flex-col gap-3">
+                        @foreach ($column['links'] as $link)
+                          <li>
+                            <a href="{{ $link->url }}" @if ($link->active) aria-current="page" @endif class="whitespace-nowrap transition-colors hover:text-text-link aria-[current=page]:text-text-link">
+                              {!! $link->label !!}
+                            </a>
+                          </li>
+                        @endforeach
+                      </ul>
+                    </div>
+                  @endforeach
+                </div>
               @endif
 
-              @if (!empty($subItem->children))
-                <ul class="flex flex-col gap-4">
-                  @foreach($subItem->children as $subSubItem)
-                    <x-menu-link :item="$subSubItem" :stickerRotation="$stickerRotation"/>
-                    @php $stickerRotation*= -1; @endphp
+              @if ($item->cards)
+                <ul class="flex flex-wrap gap-4">
+                  @foreach ($item->cards as $card)
+                    <li class="h-58 w-46">
+                      <x-category-card :card="$card" size="sm" />
+                    </li>
                   @endforeach
                 </ul>
               @endif
-            </ul>
+            </nav>
           @endforeach
-        </nav>
-      @endforeach
+        </div>
+      </div>
     </div>
   @endif
 </header>

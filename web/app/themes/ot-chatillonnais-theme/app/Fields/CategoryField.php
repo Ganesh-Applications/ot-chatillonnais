@@ -20,7 +20,7 @@ class CategoryField extends Field
     public const DEFAULT_COLOR = 'blue';
 
     /**
-     * Classes Tailwind « chip » par couleur (jetons chip/*) : stickers du menu, étiquettes et pastilles de la carte illustrée.
+     * Classes Tailwind « chip » par couleur (jetons chip/*) : étiquettes et pastilles de la carte illustrée.
      * Écrites en entier pour que Tailwind les détecte.
      */
     private const CHIP_CLASSES = [
@@ -32,7 +32,7 @@ class CategoryField extends Field
 
     /**
      * Couleur d'une catégorie (clé de COLORS) : la sienne, sinon celle du parent le plus proche, sinon DEFAULT_COLOR.
-     * Utilisée par les stickers du menu, les tags des cartes de fiches, les cartes de catégories et la carte illustrée.
+     * Utilisée par les tags des cartes de fiches, les cartes de catégories et la carte illustrée.
      */
     public static function colorOf(int $termId): string
     {
@@ -45,6 +45,27 @@ class CategoryField extends Field
         }
 
         return self::DEFAULT_COLOR;
+    }
+
+    /**
+     * Données d'une carte de catégorie (composant x-category-card : bandeau « Accès rapides », sous-menus du header) :
+     * name, url, image (bannière), icon (code SVG), color. Null si la catégorie n'existe pas.
+     */
+    public static function card(int $termId, ?string $name = null): ?array
+    {
+        $term = get_term($termId, 'category');
+
+        if (! $term instanceof \WP_Term) {
+            return null;
+        }
+
+        return [
+            'name' => $name ?: $term->name,
+            'url' => get_term_link($term),
+            'image' => get_field('banner', $term) ?: null,
+            'icon' => get_field('icon', $term) ?: null,
+            'color' => self::colorOf($term->term_id),
+        ];
     }
 
     /**

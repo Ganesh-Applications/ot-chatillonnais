@@ -2,6 +2,7 @@
 
 namespace App\View\Composers;
 
+use App\Fields\CategoryField;
 use Log1x\Navi\Navi;
 use Roots\Acorn\View\Composer;
 
@@ -25,7 +26,9 @@ class Header extends Composer
 
         $items = $navigation->all();
 
-        $this->addAcfValues($items);
+        foreach ($items as $item) {
+            $this->addSubmenu($item);
+        }
 
         return [
             'primaryNavigation' => $items,
@@ -34,18 +37,56 @@ class Header extends Composer
     }
 
     /**
-     * Fonction récursive qui ajoute aux items de menu les valeurs des champs ACF
+     * Contenu du sous-menu d'un élément de 1er niveau, à partir de ses enfants et de leurs champs ACF
+     * (App\Fields\HeaderMenuItemField) :
+     * - columns : colonnes de liens [title (ou null), links] ; un groupe donne une colonne (titre si « Afficher le titre »),
+     *   les liens simples de 2e niveau sont réunis dans une colonne sans titre ;
+     * - cards : cartes de catégories (liens vers une catégorie « Afficher comme une carte »), où qu'ils soient.
      */
-    private function addAcfValues($items)
+    private function addSubmenu(object $item): void
     {
-        foreach ($items as $item)
-        {
-            $item->isGroup = (bool) get_field('is_group', $item->id);
-            $item->useLabel = (bool) get_field('has_label', $item->id);
-            $item->isSticker = (bool) get_field('is_sticker', $item->id);
+        $columns = [];
+        $cards = [];
+        $looseLinks = [];
 
-            if (! empty($item->children))
-                $this->addAcfValues($item->children);
+        foreach ($item->children ?: [] as $child) {
+            if (get_field('is_group', $child->id)) {
+                $links = [];
+
+                foreach ($child->children ?: [] as $link) {
+                    $card = $this->card($link);
+                    $card ? $cards[] = $card : $links[] = $link;
+                }
+
+                if ($links) {
+                    $columns[] = ['title' => get_field('has_label', $child->id) ? $child->label : null, 'links' => $links];
+                }
+
+                continue;
+            }
+
+            $card = $this->card($child);
+            $card ? $cards[] = $card : $looseLinks[] = $child;
         }
+
+        if ($looseLinks) {
+            $columns[] = ['title' => null, 'links' => $looseLinks];
+        }
+
+        $item->columns = $columns;
+        $item->cards = $cards;
+        $item->hasSubmenu = $columns || $cards;
+    }
+
+    /**
+     * Données de carte d'un lien vers une catégorie marqué « Afficher comme une carte », sinon null.
+     */
+    private function card(object $item): ?array
+    {
+        if ($item->object !== 'category' || ! get_field('is_sticker', $item->id)) {
+            return null;
+        }
+
+        return CategoryField::card((int) $item->objectId, $item->label);
     }
 }
