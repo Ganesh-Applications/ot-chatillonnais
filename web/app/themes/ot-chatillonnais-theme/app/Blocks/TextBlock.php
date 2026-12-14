@@ -2,11 +2,13 @@
 
 namespace App\Blocks;
 
+use App\Blocks\Concerns\HasDecor;
 use App\Blocks\Concerns\HighlightsTitle;
 use Log1x\AcfComposer\Builder;
 
 class TextBlock extends SectionBlock
 {
+    use HasDecor;
     use HighlightsTitle;
 
     /**
@@ -78,7 +80,7 @@ class TextBlock extends SectionBlock
         return [
             'columns' => $columns,
             'dark' => (bool) (get_field('dark') ?? $this->example['dark']),
-            'decor' => get_field('decor') ?: $this->example['decor'],
+            'decor' => $this->decor(get_field('decor') ?: $this->example['decor']),
         ];
     }
 
@@ -128,19 +130,10 @@ class TextBlock extends SectionBlock
                 'instructions' => 'Fond brun aux bords déchirés.',
                 'ui' => 1,
                 'default_value' => $this->example['dark'],
-            ])
-            ->addSelect('decor', [
-                'label' => 'Décor',
-                'instructions' => 'Affiché sur grand écran seulement.',
-                'choices' => [
-                    'none' => 'Aucun',
-                    'grapes' => 'Grappe',
-                    'oak' => 'Feuille de chêne',
-                ],
-                'default_value' => $this->example['decor'],
-            ])
-                ->conditional('dark', '==', '0')
-        ;
+            ]);
+
+        $this->addDecorField($fields, $this->example['decor'], 'Affiché sur grand écran seulement.')
+            ->conditional('dark', '==', '0');
 
         return $fields->build();
     }

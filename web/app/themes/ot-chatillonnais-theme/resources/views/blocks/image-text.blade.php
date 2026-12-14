@@ -1,11 +1,8 @@
-{{-- Bandeau « Image et texte » : photo inclinée (scotch + cercle dessiné optionnel) à côté d'un titre surligné, d'un texte,
-     d'un encadré optionnel et d'un texte de suite. Photo à gauche ou à droite.
- --}}
+{{-- Bandeau « Image et texte » : photo inclinée à côté du texte --}}
 <x-section :attributes="$attributes" width="wide">
   <div class="grid items-start gap-12 text-text lg:grid-cols-2 lg:gap-6">
 
-    {{-- Photo carrée inclinée (sur mobile, 4/5 de la largeur avec le cercle, pour qu'il (5/4 de la photo) tienne dans l'écran ; 544px max ; en lg, largeur de colonne moins sa marge de 104px pour ne pas déborder), à 128px du texte (104px de marge + 24px entre colonnes),
-         scotch et cercle positionnés en % de la photo --}}
+    {{-- Photo inclinée, scotch et cercle optionnel --}}
     <div @class([
       'relative mx-auto aspect-square max-w-136 lg:w-[calc(100%_-_var(--spacing)_*_26)]',
       $showCircle ? 'w-4/5' : 'w-full',
@@ -29,12 +26,7 @@
 
     {{-- Texte --}}
     <div class="flex min-w-0 flex-col items-start gap-8">
-      @php([$titleBefore, $titleHighlight, $titleAfter] = $title)
-
-      @if ($titleBefore . $titleHighlight . $titleAfter !== '')
-        {{-- Mots surlignés : fond brun débordant d'1 unité de chaque côté --}}
-        <h2 class="font-serif text-4xl/tight font-bold md:text-title-2">{{ $titleBefore }}@if ($titleHighlight)<span class="-mx-1 bg-bg-section box-decoration-clone px-1 py-0.5">{{ $titleHighlight }}</span>@endif{{ $titleAfter }}</h2>
-      @endif
+      <x-section-title :title="$title" />
 
       @if ($content || $box || $contentAfter)
         <div class="flex w-full flex-col gap-4">
@@ -48,20 +40,11 @@
             <div class="flex w-full flex-col gap-6">
               {{-- Encadré : papier texturé (fond + texture en luminosité) et scotch noir --}}
               @if ($box)
-                <div class="relative mt-6">
-                  <div class="relative overflow-hidden px-10 py-8">
-                    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-                      <div class="absolute inset-0 bg-(--primitives-color-common-brown-700)"></div>
-                      <img src="{{ Vite::asset('resources/images/graphics/texture-paper.jpg') }}" alt="" class="absolute size-full max-w-none object-cover opacity-90 mix-blend-luminosity">
-                    </div>
-
-                    <div class="rich-text relative text-lg/tight md:text-xl/tight">
-                      {!! $box !!}
-                    </div>
+                <x-paper-box class="mt-6">
+                  <div class="rich-text text-lg/tight md:text-xl/tight">
+                    {!! $box !!}
                   </div>
-
-                  <img src="{{ Vite::asset('resources/images/graphics/tape-black.png') }}" width="268" height="110" alt="" class="pointer-events-none absolute -top-6 left-1/2 h-12 w-2/7 -translate-x-1/2 rotate-180 object-cover">
-                </div>
+                </x-paper-box>
               @endif
 
               @if ($contentAfter)

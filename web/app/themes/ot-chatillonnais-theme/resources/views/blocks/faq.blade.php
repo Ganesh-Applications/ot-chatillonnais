@@ -1,14 +1,8 @@
-{{-- Bandeau « FAQ » : titre, texte et questions en accordéon (<details> natifs, une seule ouverte à la fois),
-     photo scotchée optionnelle à droite et décor optionnel à gauche --}}
+{{-- Bandeau « FAQ » : questions en accordéon, photo et décor optionnels --}}
 <x-section :attributes="$attributes" width="wide">
-  {{-- Décor : même logique que le bandeau Texte (hauteur de la section + 160px de chaque côté, ratio conservé,
-       décalé hors de la fenêtre à gauche). Masqué sous lg pour ne pas passer sous le texte. --}}
+  {{-- Décor optionnel (App\Blocks\Concerns\HasDecor), sur grand écran seulement --}}
   <x-slot:background>
-    @if ($decor === 'grapes')
-      <img src="{{ Vite::asset('resources/images/graphics/grapes.svg') }}" width="990" height="1205" alt="" aria-hidden="true" class="pointer-events-none absolute -top-40 left-0 hidden h-[calc(100%+20rem)] w-auto max-w-none -translate-x-2/5 -rotate-4 xl:block">
-    @elseif ($decor === 'oak')
-      <img src="{{ Vite::asset('resources/images/graphics/oakleaf.svg') }}" width="967" height="1187" alt="" aria-hidden="true" class="pointer-events-none absolute -top-40 left-0 hidden h-[calc(100%+20rem)] w-auto max-w-none -translate-x-4/9 -scale-y-100 -rotate-175 xl:block">
-    @endif
+    <x-decor :name="$decor" />
   </x-slot:background>
 
   <div @class([
@@ -21,12 +15,7 @@
       'flex min-w-0 flex-col items-start gap-10',
       'mx-auto w-full max-w-152' => ! $showImage,
     ])>
-      @php([$titleBefore, $titleHighlight, $titleAfter] = $title)
-
-      @if ($titleBefore . $titleHighlight . $titleAfter !== '')
-        {{-- Mots entre crochets surlignés (App\Blocks\Concerns\HighlightsTitle) --}}
-        <h2 class="font-serif text-4xl/tight font-bold md:text-title-2">{{ $titleBefore }}@if ($titleHighlight)<span class="-mx-1 bg-bg-section box-decoration-clone px-1 py-0.5">{{ $titleHighlight }}</span>@endif{{ $titleAfter }}</h2>
-      @endif
+      <x-section-title :title="$title" />
 
       @if ($content || $questions)
         <div class="flex w-full flex-col gap-4">
@@ -57,7 +46,7 @@
       @endif
     </div>
 
-    {{-- Photo carrée inclinée (comme le bandeau Image et texte, en miroir), à 128px du texte ; scotch en % de la photo --}}
+    {{-- Photo inclinée et scotchée --}}
     @if ($showImage)
       <div class="relative mx-auto aspect-square w-full max-w-136 lg:w-[calc(100%_-_var(--spacing)_*_26)] lg:mr-0 lg:ml-26 lg:justify-self-start">
         <div class="absolute inset-0 rotate-4 overflow-hidden bg-bg-el-soft">

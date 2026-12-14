@@ -22,3 +22,41 @@
     @apply list-decimal pl-6;
   }
 }
+
+/* Piste d'un carrousel (resources/js/carousel.js) : défilement horizontal natif, une diapositive calée à gauche
+   à chaque arrêt, barre de défilement masquée (les flèches et le glisser au doigt la remplacent).
+   La largeur des diapositives et l'écart (gap-*) sont donnés par le bandeau. */
+@utility carousel-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  & > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  /* Glisser à la souris en cours (resources/js/carousel.js) */
+  &[data-dragging] {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+}
+
+/* Contour blanc façon autocollant et légère ombre portée, autour d'une image à fond transparent
+   (dessins des lieux de la carte illustrée) */
+@utility sticker-outline {
+  filter:
+    drop-shadow(2px 0 0 white)
+    drop-shadow(-2px 0 0 white)
+    drop-shadow(0 2px 0 white)
+    drop-shadow(0 -2px 0 white)
+    drop-shadow(0 2px 4px rgb(0 0 0 / 0.2));
+}

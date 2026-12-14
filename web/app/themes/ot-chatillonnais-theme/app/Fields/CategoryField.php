@@ -14,6 +14,47 @@ class CategoryField extends Field
         'purple' => 'Violet'
     ];
 
+    /**
+     * Couleur utilisée quand ni la catégorie ni ses parents n'en ont.
+     */
+    public const DEFAULT_COLOR = 'blue';
+
+    /**
+     * Classes Tailwind « chip » par couleur (jetons chip/*) : stickers du menu, étiquettes et pastilles de la carte illustrée.
+     * Écrites en entier pour que Tailwind les détecte.
+     */
+    private const CHIP_CLASSES = [
+        'red' => ['bg' => 'bg-chip-red-bg', 'border' => 'border-chip-red-border', 'text' => 'text-chip-red-text', 'dot' => 'bg-chip-red-border'],
+        'blue' => ['bg' => 'bg-chip-blue-bg', 'border' => 'border-chip-blue-border', 'text' => 'text-chip-blue-text', 'dot' => 'bg-chip-blue-border'],
+        'green' => ['bg' => 'bg-chip-green-bg', 'border' => 'border-chip-green-border', 'text' => 'text-chip-green-text', 'dot' => 'bg-chip-green-border'],
+        'purple' => ['bg' => 'bg-chip-purple-bg', 'border' => 'border-chip-purple-border', 'text' => 'text-chip-purple-text', 'dot' => 'bg-chip-purple-border'],
+    ];
+
+    /**
+     * Couleur d'une catégorie (clé de COLORS) : la sienne, sinon celle du parent le plus proche, sinon DEFAULT_COLOR.
+     * Utilisée par les stickers du menu, les tags des cartes de fiches, les cartes de catégories et la carte illustrée.
+     */
+    public static function colorOf(int $termId): string
+    {
+        foreach ([$termId, ...get_ancestors($termId, 'category', 'taxonomy')] as $id) {
+            $color = get_field('color', 'term_' . $id);
+
+            if (is_string($color) && isset(self::COLORS[$color])) {
+                return $color;
+            }
+        }
+
+        return self::DEFAULT_COLOR;
+    }
+
+    /**
+     * Classes « chip » d'une couleur (clés bg, border, text, dot), DEFAULT_COLOR si elle est inconnue.
+     */
+    public static function chipClasses(string $color): array
+    {
+        return self::CHIP_CLASSES[$color] ?? self::CHIP_CLASSES[self::DEFAULT_COLOR];
+    }
+
     public function fields(): array
     {
         $fields = Builder::make('category_field');

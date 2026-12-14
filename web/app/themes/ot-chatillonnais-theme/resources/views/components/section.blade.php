@@ -1,10 +1,4 @@
-{{-- Enveloppe commune des bandeaux (blocs de app/Blocks) : section pleine largeur, marges verticales
-     standard et conteneur centré. Prop « width » : narrow (608px), wide (1240px = 2 × 608 + 24), full (1888px = 1920 - 2 × 16).
-     Prop « tone » : page (fond de la page) ou brown (fond brun avec bords déchirés en haut et en bas).
-     Les attributs du bloc (classe wp-block-*, ancre) sont transmis avec :attributes="$attributes".
-     Slot « background » (<x-slot:background>) : décor placé dans la section elle-même, hors du conteneur centré.
-     overflow-clip (et non overflow-hidden) : coupe les décors qui dépassent sans créer de zone de défilement,
-     ce qui casserait les éléments sticky du contenu (carte du bandeau « Fiches et carte »). --}}
+{{-- Enveloppe des bandeaux : marges verticales, conteneur centré, fond page ou brun --}}
 
 @props([
   'width' => 'narrow',
@@ -15,6 +9,7 @@
   // Classes écrites en entier pour que Tailwind les détecte
   $widthClasses = match ($width) {
     'wide' => 'max-w-310',
+    'large' => 'max-w-372',
     'full' => 'max-w-472',
     default => 'max-w-152',
   };

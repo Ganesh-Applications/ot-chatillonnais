@@ -1,5 +1,4 @@
-{{-- Carte en ligne. Données : App\View\Components\PostCard.
-     data-post-id : ciblée au clic sur son pin (resources/js/listing-map.js), data-highlighted pendant la mise en évidence --}}
+{{-- Carte en ligne (données : App\View\Components\PostCard) --}}
 <a href="{{ $url }}" data-post-id="{{ $postId }}" {{ $attributes->class('group relative flex text-text outline-offset-4 outline-(--primitives-color-brand-blue-500) transition-[outline-color] data-highlighted:outline-2') }}>
   {{-- Image en absolute : elle remplit la hauteur de la carte sans la définir (hauteur dictée par le contenu) --}}
   <div class="relative w-32 shrink-0 overflow-hidden bg-bg-el-soft sm:w-60">
@@ -9,7 +8,7 @@
   </div>
 
   <div class="flex min-w-0 flex-1 flex-col items-start justify-center gap-3 border-y border-r border-(--primitives-color-common-brown-900) p-4 pr-16">
-    <x-tag :label="$type" :sublabel="$location" />
+    <x-tag :label="$tagLabel" :sublabel="$tagSublabel" :color="$tagColor" />
 
     <div class="flex flex-col gap-2">
       <h3 class="line-clamp-1 text-xl font-bold uppercase">{{ $title }}</h3>

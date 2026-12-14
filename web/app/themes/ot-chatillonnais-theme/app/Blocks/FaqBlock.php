@@ -2,11 +2,13 @@
 
 namespace App\Blocks;
 
+use App\Blocks\Concerns\HasDecor;
 use App\Blocks\Concerns\HighlightsTitle;
 use Log1x\AcfComposer\Builder;
 
 class FaqBlock extends SectionBlock
 {
+    use HasDecor;
     use HighlightsTitle;
 
     /**
@@ -76,7 +78,7 @@ class FaqBlock extends SectionBlock
             // Photo affichée si activée ; sans photo choisie, un emplacement vide la remplace
             'showImage' => (bool) $value('show_image'),
             'image' => $value('image'),
-            'decor' => $value('decor') ?: 'none',
+            'decor' => $this->decor($value('decor')),
             // Nom commun des <details> : une seule question ouverte à la fois dans ce bloc
             'accordionName' => wp_unique_id('faq-'),
         ];
@@ -128,16 +130,9 @@ class FaqBlock extends SectionBlock
                 'return_format' => 'id',
                 'preview_size' => 'medium',
             ])
-                ->conditional('show_image', '==', '1')
-            ->addSelect('decor', [
-                'label' => 'Décor',
-                'choices' => [
-                    'none' => 'Aucun',
-                    'grapes' => 'Grappe',
-                    'oak' => 'Feuille de chêne',
-                ],
-                'default_value' => $this->example['decor'],
-            ]);
+                ->conditional('show_image', '==', '1');
+
+        $this->addDecorField($fields, $this->example['decor']);
 
         return $fields->build();
     }
