@@ -3,8 +3,8 @@
 namespace App\Blocks;
 
 use App\Blocks\Concerns\HighlightsTitle;
+use App\Fields\Partials\ContentPartial;
 use Log1x\AcfComposer\Builder;
-use phpDocumentor\Reflection\PseudoTypes\Conditional;
 
 class ImageTextBlock extends SectionBlock
 {
@@ -29,7 +29,7 @@ class ImageTextBlock extends SectionBlock
      *
      * @var string
      */
-    public $description = 'Photo scotchée entourée d’un cercle dessiné, à côté d’un titre, d’un texte et d’un encadré optionnel';
+    public $description = 'Photo scotchée entourée d’un cercle dessiné, à côté d’un titre et d’un contenu (texte, boutons, encadré, accordéon)';
 
     /**
      * The block icon.
@@ -48,10 +48,11 @@ class ImageTextBlock extends SectionBlock
         'image_position' => 'left',
         'show_circle' => 1,
         'title' => '[Titre] 2',
-        'content' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porttitor arcu quis consectetur posuere. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p><p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>',
-        'show_box' => 1,
-        'box' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porttitor arcu quis consectetur posuere.</p><p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>',
-        'content_after' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porttitor arcu quis consectetur posuere. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>',
+        ContentPartial::NAME => [
+            ['acf_fc_layout' => 'text', 'text' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porttitor arcu quis consectetur posuere. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p><p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>'],
+            ['acf_fc_layout' => 'box', 'text' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porttitor arcu quis consectetur posuere.</p><p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>'],
+            ['acf_fc_layout' => 'text', 'text' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porttitor arcu quis consectetur posuere. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>'],
+        ],
     ];
 
     /**
@@ -62,18 +63,13 @@ class ImageTextBlock extends SectionBlock
         // Champ jamais enregistré (null) : valeur par défaut ; champ vidé volontairement : reste vide
         $value = fn ($name) => get_field($name) ?? $this->example[$name];
 
-        // Encadré et texte de suite : seulement si l'encadré est activé (« 0 » brut ou false le désactivent)
-        $showBox = (bool) $value('show_box');
-
         return [
             'image' => $value('image'),
             'imageRight' => $value('image_position') === 'right',
             // « 0 » brut ou false masquent le cercle
             'showCircle' => (bool) $value('show_circle'),
             'title' => $this->splitTitle(trim((string) $value('title'))),
-            'content' => $value('content'),
-            'box' => $showBox ? $value('box') : null,
-            'contentAfter' => $showBox ? $value('content_after') : null,
+            'body' => ContentPartial::format($value(ContentPartial::NAME)),
         ];
     }
 
@@ -108,34 +104,7 @@ class ImageTextBlock extends SectionBlock
                 'instructions' => $this->highlightInstructions,
                 'default_value' => $this->example['title'],
             ])
-            ->addWysiwyg('content', [
-                'label' => 'Texte',
-                'tabs' => 'visual',
-                'toolbar' => 'basic',
-                'media_upload' => 0,
-                'default_value' => $this->example['content'],
-            ])
-            ->addTrueFalse('show_box', [
-                'label' => 'Afficher un encadré',
-                'ui' => 1,
-                'default_value' => $this->example['show_box'],
-            ])
-            ->addWysiwyg('box', [
-                'label' => 'Encadré',
-                'tabs' => 'visual',
-                'toolbar' => 'basic',
-                'media_upload' => 0,
-                'default_value' => $this->example['box'],
-            ])
-                ->conditional('show_box', '==', '1')
-            ->addWysiwyg('content_after', [
-                'label' => 'Texte après l’encadré',
-                'tabs' => 'visual',
-                'toolbar' => 'basic',
-                'media_upload' => 0,
-                'default_value' => $this->example['content_after'],
-            ])
-                ->conditional('show_box', '==', '1');
+            ->addPartial(ContentPartial::class);
 
         return $fields->build();
     }

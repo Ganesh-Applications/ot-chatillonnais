@@ -4,6 +4,7 @@ namespace App\Blocks;
 
 use App\Blocks\Concerns\HighlightsTitle;
 use App\Fields\CategoryField;
+use App\Fields\Partials\ContentPartial;
 use Log1x\AcfComposer\Builder;
 
 class IllustratedMapBlock extends SectionBlock
@@ -65,7 +66,9 @@ class IllustratedMapBlock extends SectionBlock
     public $example = [
         'surtitle' => 'À découvrir',
         'title' => 'Les [incontournables] du Châtillonnais',
-        'content' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dictum justo eget commodo accumsan.</p>',
+        ContentPartial::NAME => [
+            ['acf_fc_layout' => 'text', 'text' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dictum justo eget commodo accumsan.</p>'],
+        ],
         'link' => null,
         'places' => [],
     ];
@@ -108,7 +111,7 @@ class IllustratedMapBlock extends SectionBlock
         return [
             'surtitle' => trim((string) $value('surtitle')),
             'title' => $this->splitTitle(trim((string) $value('title'))),
-            'content' => $value('content'),
+            'body' => ContentPartial::format($value(ContentPartial::NAME)),
             'link' => ! empty($link['url']) ? $link : null,
             'places' => $places,
         ];
@@ -131,13 +134,8 @@ class IllustratedMapBlock extends SectionBlock
                 'instructions' => $this->highlightInstructions,
                 'default_value' => $this->example['title'],
             ])
-            ->addWysiwyg('content', [
-                'label' => 'Texte',
-                'tabs' => 'visual',
-                'toolbar' => 'basic',
-                'media_upload' => 0,
-                'default_value' => $this->example['content'],
-            ])
+            // Pas de boutons : le bouton principal du bloc a son propre champ
+            ->addPartial(ContentPartial::class, ['layouts' => ['text', 'box', 'accordion']])
             ->addLink('link', [
                 'label' => 'Bouton',
                 'return_format' => 'array',

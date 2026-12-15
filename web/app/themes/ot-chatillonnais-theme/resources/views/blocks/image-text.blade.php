@@ -28,34 +28,7 @@
     <div class="flex min-w-0 flex-col items-start gap-8">
       <x-section-title :title="$title" />
 
-      @if ($content || $box || $contentAfter)
-        <div class="flex w-full flex-col gap-4">
-          @if ($content)
-            <div class="rich-text text-lg/tight md:text-xl/tight">
-              {!! $content !!}
-            </div>
-          @endif
-
-          @if ($box || $contentAfter)
-            <div class="flex w-full flex-col gap-6">
-              {{-- Encadré : papier texturé (fond + texture en luminosité) et scotch noir --}}
-              @if ($box)
-                <x-paper-box class="mt-6">
-                  <div class="rich-text text-lg/tight md:text-xl/tight">
-                    {!! $box !!}
-                  </div>
-                </x-paper-box>
-              @endif
-
-              @if ($contentAfter)
-                <div class="rich-text text-lg/tight md:text-xl/tight">
-                  {!! $contentAfter !!}
-                </div>
-              @endif
-            </div>
-          @endif
-        </div>
-      @endif
+      <x-content :items="$body" />
     </div>
 
   </div>

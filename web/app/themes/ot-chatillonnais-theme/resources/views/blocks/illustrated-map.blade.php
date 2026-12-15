@@ -8,11 +8,7 @@
     <div class="flex min-w-0 flex-col items-start gap-8">
       <x-section-title :title="$title" :surtitle="$surtitle" />
 
-      @if ($content)
-        <div class="rich-text text-lg/tight md:text-xl/tight">
-          {!! $content !!}
-        </div>
-      @endif
+      <x-content :items="$body" />
 
       @if ($link)
         <x-button

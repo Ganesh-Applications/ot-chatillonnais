@@ -3,6 +3,7 @@
 namespace App\Blocks;
 
 use App\Blocks\Concerns\HighlightsTitle;
+use App\Fields\Partials\ContentPartial;
 use Log1x\AcfComposer\Builder;
 
 class LinksBlock extends SectionBlock
@@ -28,7 +29,7 @@ class LinksBlock extends SectionBlock
      *
      * @var string
      */
-    public $description = 'Surtitre, titre et texte à gauche, liste de liens en boutons à droite';
+    public $description = 'Surtitre, titre et contenu (texte, encadré, accordéon) à gauche, liste de liens en boutons à droite';
 
     /**
      * The block icon.
@@ -45,7 +46,9 @@ class LinksBlock extends SectionBlock
     public $example = [
         'surtitle' => 'Besoin d’aide ?',
         'title' => 'Infos [pratiques]',
-        'content' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dictum justo eget commodo accumsan.</p>',
+        ContentPartial::NAME => [
+            ['acf_fc_layout' => 'text', 'text' => '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dictum justo eget commodo accumsan.</p>'],
+        ],
         'links' => [
             ['link' => ['url' => '#', 'title' => 'Comment venir', 'target' => '']],
             ['link' => ['url' => '#', 'title' => 'Nous contacter', 'target' => '']],
@@ -63,7 +66,7 @@ class LinksBlock extends SectionBlock
         return [
             'surtitle' => trim((string) $value('surtitle')),
             'title' => $this->splitTitle(trim((string) $value('title'))),
-            'content' => $value('content'),
+            'body' => ContentPartial::format($value(ContentPartial::NAME)),
             // Uniquement les liens renseignés
             'links' => array_values(array_filter(
                 array_column(is_array($value('links')) ? $value('links') : [], 'link'),
@@ -89,13 +92,8 @@ class LinksBlock extends SectionBlock
                 'instructions' => $this->highlightInstructions,
                 'default_value' => $this->example['title'],
             ])
-            ->addWysiwyg('content', [
-                'label' => 'Texte',
-                'tabs' => 'visual',
-                'toolbar' => 'basic',
-                'media_upload' => 0,
-                'default_value' => $this->example['content'],
-            ])
+            // Pas de boutons : les liens du bloc en tiennent lieu
+            ->addPartial(ContentPartial::class, ['layouts' => ['text', 'box', 'accordion']])
             ->addRepeater('links', [
                 'label' => 'Liens',
                 'instructions' => 'Affichés en boutons, sur deux colonnes sur grand écran.',
