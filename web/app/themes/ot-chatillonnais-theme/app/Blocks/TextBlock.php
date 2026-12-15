@@ -22,6 +22,13 @@ class TextBlock extends TextSectionBlock
     public $slug = 'text-block';
 
     /**
+     * Catégorie « Texte » de l'inserteur, déclarée dans app/setup.php.
+     *
+     * @var string
+     */
+    public $category = 'sections-text';
+
+    /**
      * The block description.
      *
      * @var string

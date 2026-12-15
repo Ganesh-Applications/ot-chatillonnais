@@ -15,13 +15,6 @@ use Log1x\AcfComposer\Block;
 abstract class SectionBlock extends Block
 {
     /**
-     * Catégorie « Bandeaux », déclarée dans app/setup.php.
-     *
-     * @var string
-     */
-    public $category = 'sections';
-
-    /**
      * Mode par défaut : aperçu du bloc, champs dans le panneau latéral.
      *
      * @var string

@@ -25,6 +25,13 @@ class ImageTextBlock extends SectionBlock
     public $slug = 'image-text';
 
     /**
+     * Catégorie « Image » de l'inserteur, déclarée dans app/setup.php.
+     *
+     * @var string
+     */
+    public $category = 'sections-image';
+
+    /**
      * The block description.
      *
      * @var string

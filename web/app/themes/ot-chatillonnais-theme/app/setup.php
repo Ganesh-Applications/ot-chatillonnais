@@ -81,13 +81,16 @@ add_filter('allowed_block_types_all', function () {
 });
 
 /**
- * Catégorie « Bandeaux » de l'inserteur, placée en premier.
+ * Catégories des bandeaux dans l'inserteur, placées en premier.
  *
  * @link https://developer.wordpress.org/reference/hooks/block_categories_all/
  */
 add_filter('block_categories_all', function ($categories) {
     return [
-        ['slug' => 'sections', 'title' => __('Bandeaux', 'ot-chatillonnais'), 'icon' => null],
+        ['slug' => 'sections-text', 'title' => __('Texte', 'ot-chatillonnais'), 'icon' => null],
+        ['slug' => 'sections-image', 'title' => __('Image', 'ot-chatillonnais'), 'icon' => null],
+        ['slug' => 'sections-links', 'title' => __('Liens', 'ot-chatillonnais'), 'icon' => null],
+        ['slug' => 'sections-special', 'title' => __('Spéciaux', 'ot-chatillonnais'), 'icon' => null],
         ...$categories,
     ];
 });

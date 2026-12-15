@@ -21,6 +21,13 @@ class HeroSliderBlock extends SectionBlock
     public $slug = 'hero-slider';
 
     /**
+     * Catégorie « Spéciaux » de l'inserteur, déclarée dans app/setup.php.
+     *
+     * @var string
+     */
+    public $category = 'sections-special';
+
+    /**
      * The block description.
      *
      * @var string
